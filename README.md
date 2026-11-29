@@ -103,4 +103,9 @@ Open an issue with the mint, the issuer and the link to the issuer's own publica
 
 ## License
 
-MIT. The mints, tickers, names and ISINs are the issuers' public statements; each entry links the publication it was read from.
+Two licenses, so that reuse of the data credits its source:
+
+* **Data**: the files in `lists/` and `releases.json` are under [CC BY 4.0](LICENSE-DATA). Reuse them freely; name "Noventia official mints" and link this repository.
+* **Code**: `scripts/` is under the [MIT License](LICENSE).
+
+The mints, tickers, names and ISINs are the issuers' public statements; each entry links the publication it was read from.
