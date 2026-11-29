@@ -31,26 +31,30 @@ Each alone is weaker than both. Anyone can create a mint whose metadata points a
 | `issuer-names-mint` | The issuer's publication names the mint; the metadata was not read or is elsewhere |
 | `mint-names-issuer` | Only the mint's own metadata points at the issuer. Not enough to enter the list |
 | `none` | No proof read. Not in the list |
-| `conflict` | Two sources of the same issuer name different mints for one ticker. Neither mint enters the list until the issuer's sources agree |
+| `conflict` | Two sources of the same issuer name different mints for one ticker. Such an entry is not official, and its ticker marks no other token as a copy, until the issuer's sources agree |
 
 Only `both-ways` and `issuer-names-mint` enter the list. Two more kinds have a place in the format and are not read in version 1: `issuer-file`, a file an issuer serves at a fixed path of its domain (proposed below), and `attestation`, a record by a third party on chain.
 
 ## The format of an entry
 
-`lists/official-mints.sample.json` holds six real entries read on 29 November 2026; `lists/official-mints.schema.json` is the schema.
+`lists/official-mints.sample.json` holds eight real entries read on 29 November 2026, two of them the TEFx conflict; `lists/official-mints.schema.json` is the schema.
 
 | Field | Meaning |
 |---|---|
 | `mint` | The mint address |
-| `kind` | `stablecoin` or `tokenized-stock` |
+| `kind` | `stablecoin`, `tokenized-stock` or `tokenized-fund` |
 | `ticker`, `name` | As the issuer writes them |
-| `issuer.name`, `issuer.domains` | The issuer and the domains taken as its own |
+| `issuer.name`, `issuer.domains` | The issuer, named word for word as the core names it, and the domains taken as its own |
+| `matchTicker` | `false` when the ticker reads as a common word or a plain exchange ticker: another mint that uses it is not taken for a copy on the ticker alone. Absent means true |
+| `conflictWith` | With the proof `conflict`: the other mint the issuer's sources name for the same ticker |
 | `isin` | The token's ISIN, where the issuer publishes one |
 | `underlying.ticker`, `underlying.isin` | For a tokenized stock: the share behind it |
 | `chain` | Read on chain at `slot`: the token program, the decimals, who holds the mint and the freeze authority |
 | `proof` | The summary above |
 | `proofs[]` | Each reading: its type, the address read, the day, whether it names the mint, the SHA-256 of what was read |
 | `history[]` | Every change of the entry with its day and the list's version: added, a field changed, the issuer stopped naming the mint |
+
+The list's `version` is the whole number the core answers as `official.listVersion`, so an answer of the check, and later an attestation, names the release of the list it was made with. Each published release is to carry the SHA-256 of its file. The core's fields `source` and `readOn` are the `url` and `readOn` of the entry's `issuer-publication` proof.
 
 An entry is not deleted. When an issuer stops naming a mint, the entry stays with that change in its history, so an old answer can still be explained.
 

@@ -3,8 +3,8 @@
   "kind": "official-mint",
   "title": "Official mints",
   "status": "sample",
-  "note": "A sample of six entries in the proposed format, read on the day below. It is not the list the core uses.",
-  "version": 1,
+  "note": "A sample in the proposed format, read on the days its entries name. It is not the list the core uses.",
+  "version": 2,
   "asOf": "2026-11-29",
   "entries": [
     {
@@ -41,7 +41,7 @@
         {
           "on": "2026-11-29",
           "change": "added",
-          "version": 1
+          "version": 2
         }
       ]
     },
@@ -79,7 +79,7 @@
         {
           "on": "2026-11-29",
           "change": "added",
-          "version": 1
+          "version": 2
         }
       ]
     },
@@ -128,7 +128,7 @@
         {
           "on": "2026-11-29",
           "change": "added",
-          "version": 1
+          "version": 2
         }
       ]
     },
@@ -182,7 +182,7 @@
         {
           "on": "2026-11-29",
           "change": "added",
-          "version": 1
+          "version": 2
         }
       ]
     },
@@ -233,7 +233,7 @@
         {
           "on": "2026-11-29",
           "change": "added",
-          "version": 1
+          "version": 2
         }
       ]
     },
@@ -284,7 +284,118 @@
         {
           "on": "2026-11-29",
           "change": "added",
-          "version": 1
+          "version": 2
+        }
+      ],
+      "matchTicker": false
+    },
+    {
+      "mint": "Xszk5DEpbPsFaqHJKR7ScBye5HwxxyxV9kmmVUvhTmD",
+      "kind": "tokenized-stock",
+      "ticker": "TEFx",
+      "name": "TelefÃ³nica xStock",
+      "issuer": {
+        "name": "xStocks (Backed Finance)",
+        "domains": [
+          "xstocks.fi",
+          "backed.fi"
+        ]
+      },
+      "underlying": {
+        "ticker": "TEF",
+        "isin": null
+      },
+      "chain": {
+        "tokenProgram": "token-2022",
+        "decimals": 8,
+        "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+        "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+        "slot": 475455056
+      },
+      "proof": "conflict",
+      "conflictWith": [
+        "XsUShG8vjDVvpduyiY3jDbVif8ivGeAu3dB6RtmXJZ3"
+      ],
+      "proofs": [
+        {
+          "type": "issuer-publication",
+          "url": "https://xstocks.fi/us/products",
+          "onIssuerDomain": true,
+          "format": "html",
+          "readOn": "2026-11-29",
+          "namesMint": true,
+          "sha256": null
+        },
+        {
+          "type": "mint-metadata",
+          "uri": "https://xstocks-metadata.backed.fi/tokens/Solana/TEFx/metadata.json",
+          "onIssuerDomain": true,
+          "name": "TelefÃ³nica xStock",
+          "symbol": "TEFx",
+          "updateAuthority": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+          "slot": 475455056
+        }
+      ],
+      "history": [
+        {
+          "on": "2026-11-29",
+          "change": "added",
+          "version": 2
+        }
+      ]
+    },
+    {
+      "mint": "XsUShG8vjDVvpduyiY3jDbVif8ivGeAu3dB6RtmXJZ3",
+      "kind": "tokenized-stock",
+      "ticker": "TEFx",
+      "name": "Telefonica xStock",
+      "issuer": {
+        "name": "xStocks (Backed Finance)",
+        "domains": [
+          "xstocks.fi",
+          "backed.fi"
+        ]
+      },
+      "underlying": {
+        "ticker": "TEF",
+        "isin": null
+      },
+      "chain": {
+        "tokenProgram": "token-2022",
+        "decimals": 8,
+        "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+        "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+        "slot": 475455056
+      },
+      "proof": "conflict",
+      "conflictWith": [
+        "Xszk5DEpbPsFaqHJKR7ScBye5HwxxyxV9kmmVUvhTmD"
+      ],
+      "proofs": [
+        {
+          "type": "issuer-publication",
+          "url": "https://api.xstocks.fi/api/v2/public/assets",
+          "onIssuerDomain": true,
+          "format": "json",
+          "readOn": "2026-11-29",
+          "namesMint": true,
+          "sha256": null
+        },
+        {
+          "type": "mint-metadata",
+          "uri": "https://xstocks-metadata.backed.fi/tokens/Solana/TEFx/metadata.json",
+          "onIssuerDomain": true,
+          "name": "Telefonica xStock",
+          "symbol": "TEFx",
+          "updateAuthority": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+          "slot": 475455056
+        }
+      ],
+      "history": [
+        {
+          "on": "2026-11-29",
+          "change": "added",
+          "version": 2
         }
       ]
     }
