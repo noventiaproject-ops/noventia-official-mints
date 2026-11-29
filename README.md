@@ -1,93 +1,91 @@
-# Official mints, with the issuer's proof
+# Official mints on Solana, with the issuer's proof
 
-A draft: the design and the data format of one new list. Nothing here is used by the core yet, and the sample file is a sample.
+Which mint on Solana is the one the issuer of an asset publishes, and how anyone can check it. One file, `lists/official-mints.json`: 1,967 entries for stablecoins, tokenized stocks and a tokenized fund, each with where the issuer names the mint and what the mint says about itself on chain.
 
-## What it is
+Noventia's check uses the same list for the reason "Not the official mint": a token that uses the name or the ticker of a listed asset under another mint. The list's `version` is the version the check's answers name, so an answer can be traced to the exact release it was made with.
 
-A machine-readable list that answers one question: which mint on Solana is the one the issuer of an asset publishes. Each entry carries its proof: where the issuer names the mint, when that was read, and what the mint says about itself on chain. Open data under CC BY 4.0, like the [Noventia lists](https://github.com/noventiaproject-ops/noventia-lists).
+## Why a proof per entry
 
-It covers stablecoins and tokenized stocks first. The core already holds such a list (about 1,960 mints on 20 November 2026: stablecoins and the tokenized stocks of xStocks, Ondo and Securitize) and uses it for the reason "Not the official mint". This design adds the proof and the history to each row and makes the list public.
+Lists of verified tokens exist. The ones we read show no proof per entry: no link to the issuer's own publication, no day of the read, no history of changes. Solana also has no convention for an issuer to state its mints on its own domain. A reader who meets two tokens called AAPL has no public place to see which issuer stands behind which mint, and on what evidence. Here each entry carries it.
 
-## What is missing today
+## The proof
 
-* Lists of verified tokens exist. The ones read for this design show no proof per entry: no link to the issuer's own publication, no day of the read, no history of changes.
-* Solana has no convention for an issuer to state its mints on its own domain, the way `stellar.toml` works on Stellar.
-* A reader who meets two tokens called AAPL has no public place to see which issuer stands behind which mint, and on what evidence.
+Two readings, each anyone can repeat with no key:
 
-## The proof of an entry
-
-Two independent readings, each anyone can repeat with no key:
-
-| Proof | What is read | What it shows |
+| Reading | What is read | What it shows |
 |---|---|---|
 | `issuer-publication` | A page, a file or a public API on the issuer's own domain that names the mint | The issuer names the mint |
-| `mint-metadata` | The mint's own metadata on chain: its URI, on the issuer's domain | The mint names the issuer |
+| `mint-metadata` | The mint's own metadata on chain: its URI, on the issuer's domain | The mint points at the issuer |
 
-Each alone is weaker than both. Anyone can create a mint whose metadata points at another company's domain, so `mint-metadata` alone proves nothing and is recorded only next to the other. An entry says which it has:
+Anyone can create a mint whose metadata points at another company's domain, so the second reading alone proves little. An entry says what it has:
 
 | `proof` | Meaning |
 |---|---|
-| `both-ways` | The issuer names the mint and the mint's metadata is on the issuer's domain |
-| `issuer-names-mint` | The issuer's publication names the mint; the metadata was not read or is elsewhere |
-| `mint-names-issuer` | Only the mint's own metadata points at the issuer. Not enough to enter the list |
-| `none` | No proof read. Not in the list |
-| `conflict` | Two sources of the same issuer name different mints for one ticker. Such an entry is not official, and its ticker marks no other token as a copy, until the issuer's sources agree |
+| `both-ways` | The issuer names the mint, and the mint's metadata is on the issuer's domain |
+| `issuer-names-mint` | The issuer names the mint; its metadata is kept elsewhere (older token program) |
+| `mint-names-issuer` | Only the mint's metadata points at the issuer; no publication of the issuer naming the mint was found yet |
+| `none` | Neither reading holds |
+| `conflict` | The issuer's sources name different mints for one ticker. Such an entry is not official, and its ticker marks no other token as a copy, until the issuer's sources agree |
 
-Only `both-ways` and `issuer-names-mint` enter the list. Two more kinds have a place in the format and are not read in version 1: `issuer-file`, a file an issuer serves at a fixed path of its domain (proposed below), and `attestation`, a record by a third party on chain.
+The release of 29 November 2026: 1,962 entries `both-ways`, 2 `issuer-names-mint` (USDC, USDT), 1 `mint-names-issuer` (BUIDL: the issuer's announcement page does not carry the mint in its text), 2 `conflict` (TEFx).
 
-## The format of an entry
+## An entry
 
-`lists/official-mints.sample.json` holds eight real entries read on 29 November 2026, two of them the TEFx conflict; `lists/official-mints.schema.json` is the schema.
+```json
+{
+ "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+ "kind": "tokenized-stock",
+ "ticker": "AAPLx",
+ "name": "Apple xStock",
+ "issuer": { "name": "xStocks (Backed Finance)", "domains": ["xstocks.fi", "backed.fi"] },
+ "isin": "CH1436219187",
+ "underlying": { "ticker": "AAPL", "isin": "US0378331005" },
+ "chain": { "tokenProgram": "token-2022", "decimals": 8, "mintAuthority": "…", "freezeAuthority": "…", "slot": 475000000 },
+ "proof": "both-ways",
+ "proofs": [
+  { "type": "issuer-publication", "url": "https://xstocks.fi/us/products", "onIssuerDomain": true, "format": "html", "readOn": "2026-11-29", "namesMint": true, "sha256": "…" },
+  { "type": "mint-metadata", "uri": "https://xstocks-metadata.backed.fi/tokens/Solana/AAPLx/metadata.json", "onIssuerDomain": true, "name": "Apple xStock", "symbol": "AAPLx", "updateAuthority": "…", "slot": 475000000 }
+ ],
+ "history": [{ "on": "2026-11-29", "change": "added", "version": 2 }]
+}
+```
 
 | Field | Meaning |
 |---|---|
-| `mint` | The mint address |
-| `kind` | `stablecoin`, `tokenized-stock` or `tokenized-fund` |
-| `ticker`, `name` | As the issuer writes them |
-| `issuer.name`, `issuer.domains` | The issuer, named word for word as the core names it, and the domains taken as its own |
-| `matchTicker` | `false` when the ticker reads as a common word or a plain exchange ticker: another mint that uses it is not taken for a copy on the ticker alone. Absent means true |
-| `conflictWith` | With the proof `conflict`: the other mint the issuer's sources name for the same ticker |
-| `isin` | The token's ISIN, where the issuer publishes one |
-| `underlying.ticker`, `underlying.isin` | For a tokenized stock: the share behind it |
+| `mint`, `ticker`, `name`, `kind` | The mint, and the asset as its issuer names it. `kind`: `stablecoin`, `tokenized-stock` or `tokenized-fund` |
+| `issuer.name`, `issuer.domains` | The issuer, and the domains taken as its own |
+| `isin`, `underlying` | Where the issuer publishes them: the token's ISIN, and the share behind it |
+| `matchTicker` | `false` when the ticker reads as a common word, or is a plain exchange ticker that ordinary tokens use too: another mint with that ticker is not taken for a copy on the ticker alone. The name and the mint still match. Absent means true |
+| `conflictWith` | With `conflict`: the other mint the issuer's sources name for the same ticker |
 | `chain` | Read on chain at `slot`: the token program, the decimals, who holds the mint and the freeze authority |
-| `proof` | The summary above |
-| `proofs[]` | Each reading: its type, the address read, the day, whether it names the mint, the SHA-256 of what was read |
-| `history[]` | Every change of the entry with its day and the list's version: added, a field changed, the issuer stopped naming the mint |
+| `proofs[]` | Each reading: the address read, the day, whether it names the mint, the SHA-256 of what was read |
+| `history[]` | Each change of the entry: added, changed, or no longer named by the issuer, with the day and the list's version |
 
-The list's `version` is the whole number the core answers as `official.listVersion`, so an answer of the check, and later an attestation, names the release of the list it was made with. Each published release is to carry the SHA-256 of its file. The core's fields `source` and `readOn` are the `url` and `readOn` of the entry's `issuer-publication` proof.
+`lists/official-mints.schema.json` is the JSON Schema of the file. `releases.json` holds the SHA-256 of each release's file, so a copy can be checked against it.
 
-An entry is not deleted. When an issuer stops naming a mint, the entry stays with that change in its history, so an old answer can still be explained.
+An entry is not deleted. When an issuer stops naming a mint, the entry stays with that change in its history, so an earlier answer can still be explained.
 
-## Sources, read on 29 November 2026
+## Sources
 
-| Issuer | Source | Form | Names the mint | Mint's metadata on the issuer's domain |
-|---|---|---|---|---|
-| Circle (USDC) | developers.circle.com, the contract addresses page | HTML | yes | not read: an older token program, metadata kept apart |
-| Tether (USDT) | tether.to, the supported protocols page | HTML | yes | not read: the same |
-| Paxos (PYUSD) | the page the core cites is on solana.com, which is not the issuer's domain | HTML | not read (HTTP 429) | yes: token-metadata.paxos.com |
-| xStocks (Backed Finance) | api.xstocks.fi, a public file with no key: 1,520 rows in 16 pages, with the ISIN of each token and of the share behind it | JSON | yes | yes: xstocks-metadata.backed.fi |
-| Ondo Global Markets | docs.ondo.finance, the token registry | HTML, CSV | yes | yes: app.ondo.finance |
-| Securitize | the catalog its stocks page loads, id.securitize.io | JSON | yes | yes: metadata.securitize.io |
+| Issuer | Publication read | Metadata host |
+|---|---|---|
+| Circle (USDC) | developers.circle.com, the contract addresses page | none: older token program |
+| Tether (USDT) | tether.to, the supported protocols page | none: older token program |
+| Paxos (PYUSD) | paxos.com/pyusd | token-metadata.paxos.com |
+| xStocks (Backed Finance) | xstocks.fi, the products page; the ISIN from its public assets file | xstocks-metadata.backed.fi |
+| Ondo Global Markets | docs.ondo.finance, the token registry | app.ondo.finance |
+| Securitize | the stocks catalog its stocks page loads, on id.securitize.io | metadata.securitize.io |
+| Securitize (BUIDL) | the announcement page on securitize.io | metadata.securitize.io |
 
-What the first read found:
+A page's hash changes when its layout changes, so `sha256` records what was read on that day rather than a stable fingerprint of the rows.
 
-* The rule was run over every tokenized stock the core lists, 1,961 mints: 1,436 of xStocks, 474 of Ondo and 51 of Securitize. For all 1,961 the proof holds both ways: the issuer's publication names the mint, and the mint's metadata is on the issuer's domain with the same ticker. Every xStocks entry has an ISIN.
-* The same read found 84 mints that xStocks names today and the core's list of 20 November does not hold yet. A daily read would have added each on the day it appeared.
-* PYUSD needs a source on the issuer's own domain before it can keep its place under these rules. One exists to look for: the metadata file on paxos.com.
-* One ticker, TEFx, has two mints today: the issuer's public file names one and its product page names the other. Both exist on chain with the issuer's mint authority and metadata on its domain. The rule alone would confirm both, so the format has the state `conflict` and such a ticker is held back.
-* The public file is not stable between reads: 16 pages and 1,520 products at one read, 15 pages and 1,420 two hours later. A source is therefore read in full twice before a mint is taken as removed.
-* A page's hash changes when the page's layout changes. The daily read therefore hashes the rows it took from the page, in one fixed order, and keeps the raw copy beside it.
+## Rebuild it yourself
 
-## How the list is kept
+```sh
+node scripts/build.mjs
+```
 
-1. Once a day a job reads each source and each mint's state on chain. The inputs are treated as untrusted data: a row that fails a check stops the read of that source.
-2. It compares the rows with the day before. A new mint, a removed mint or a changed field becomes a line in `history` and a new version of the list.
-3. A new mint from a known issuer enters with its proof. A new issuer is added by hand, with its domains, after its publication is read.
-4. A change is made in the core first and then appears here, as with the Noventia lists.
-
-## A file for issuers, proposed
-
-An issuer could state its mints itself in one small file on its own domain, for example `/.well-known/solana-mints.json`: the mints, their tickers and the day of the statement. Together with the mint's metadata pointing back at the domain, that would give the proof both ways with no page to parse. This is a proposal to discuss with issuers. No issuer serves such a file today.
+Node 20 or newer, no key, no dependency. The script reads Noventia's public list (`https://core.noventia.app/v1/public/stocks`, no key) for which mints and which version, then each issuer's publication and each mint's account on a public Solana RPC (`--rpc <url>` to use another). It writes `lists/official-mints.json` and adds the release to `releases.json`. The same day's build gives the same entries; the hashes of the pages change when the pages do.
 
 ## What the list does not say
 
@@ -95,9 +93,14 @@ An issuer could state its mints itself in one small file on its own domain, for 
 * A mint that is absent is not in the list, and nothing more is concluded from that.
 * It is not a legal or regulatory register.
 
-## Open before version 1
+## A file for issuers, proposed
 
-* The terms of use of each source. xStocks, Ondo and Securitize state no licence for these files; the list would copy only mint, ticker, name and ISIN, and link the source.
-* Which domains count as an issuer's own, and who decides when an issuer changes them.
-* Whether the list is published as one file or one file per issuer: with about 2,000 entries one file is near 2 MB.
-* Whether an entry is also written as an attestation on chain.
+An issuer could state its mints in one small file on its own domain, for example `/.well-known/solana-mints.json`: the mints, their tickers and the day of the statement. With the mint's metadata pointing back at the domain, that gives the proof both ways with nothing to parse. No issuer serves such a file today. If you issue assets on Solana and want to discuss it, write to support@noventia.xyz.
+
+## Corrections
+
+Open an issue with the mint, the issuer and the link to the issuer's own publication. A change is made in Noventia's list first, with a new version, and then appears here.
+
+## License
+
+MIT. The mints, tickers, names and ISINs are the issuers' public statements; each entry links the publication it was read from.
