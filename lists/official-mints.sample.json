@@ -1,0 +1,292 @@
+{
+  "id": "official-mints",
+  "kind": "official-mint",
+  "title": "Official mints",
+  "status": "sample",
+  "note": "A sample of six entries in the proposed format, read on the day below. It is not the list the core uses.",
+  "version": 1,
+  "asOf": "2026-11-29",
+  "entries": [
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "kind": "stablecoin",
+      "ticker": "USDC",
+      "name": "USD Coin",
+      "issuer": {
+        "name": "Circle",
+        "domains": [
+          "circle.com"
+        ]
+      },
+      "chain": {
+        "tokenProgram": "spl-token",
+        "decimals": 6,
+        "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+        "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+        "slot": 475332084
+      },
+      "proof": "issuer-names-mint",
+      "proofs": [
+        {
+          "type": "issuer-publication",
+          "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+          "onIssuerDomain": true,
+          "format": "html",
+          "readOn": "2026-11-29",
+          "namesMint": true,
+          "sha256": "7ab897df76e03db2c2d534c938fd0ed302787bec4492b1e5dccbfdc3583ecd2a"
+        }
+      ],
+      "history": [
+        {
+          "on": "2026-11-29",
+          "change": "added",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "kind": "stablecoin",
+      "ticker": "USDT",
+      "name": "Tether USD",
+      "issuer": {
+        "name": "Tether",
+        "domains": [
+          "tether.to"
+        ]
+      },
+      "chain": {
+        "tokenProgram": "spl-token",
+        "decimals": 6,
+        "mintAuthority": "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
+        "freezeAuthority": "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
+        "slot": 475332084
+      },
+      "proof": "issuer-names-mint",
+      "proofs": [
+        {
+          "type": "issuer-publication",
+          "url": "https://tether.to/en/supported-protocols/",
+          "onIssuerDomain": true,
+          "format": "html",
+          "readOn": "2026-11-29",
+          "namesMint": true,
+          "sha256": "48c14fded003bb74dbf8d0099c7ea255b7c73aebcdb4f02d849243701f0d81a3"
+        }
+      ],
+      "history": [
+        {
+          "on": "2026-11-29",
+          "change": "added",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "kind": "stablecoin",
+      "ticker": "PYUSD",
+      "name": "PayPal USD",
+      "issuer": {
+        "name": "Paxos (PayPal USD)",
+        "domains": [
+          "paxos.com",
+          "paypal.com"
+        ]
+      },
+      "chain": {
+        "tokenProgram": "token-2022",
+        "decimals": 6,
+        "mintAuthority": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+        "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "slot": 475332084
+      },
+      "proof": "mint-names-issuer",
+      "proofs": [
+        {
+          "type": "issuer-publication",
+          "url": "https://solana.com/pyusd",
+          "onIssuerDomain": false,
+          "format": "html",
+          "readOn": "2026-11-29",
+          "namesMint": null,
+          "sha256": null,
+          "notRead": "HTTP 429"
+        },
+        {
+          "type": "mint-metadata",
+          "uri": "https://token-metadata.paxos.com/pyusd_metadata/prod/solana/pyusd_metadata.json",
+          "onIssuerDomain": true,
+          "name": "PayPal USD",
+          "symbol": "PYUSD",
+          "updateAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "slot": 475332084
+        }
+      ],
+      "history": [
+        {
+          "on": "2026-11-29",
+          "change": "added",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+      "kind": "tokenized-stock",
+      "ticker": "AAPLx",
+      "name": "Apple xStock",
+      "issuer": {
+        "name": "xStocks (Backed Finance)",
+        "domains": [
+          "xstocks.fi",
+          "backed.fi"
+        ]
+      },
+      "isin": "CH1436219187",
+      "underlying": {
+        "ticker": "AAPL",
+        "isin": "US0378331005"
+      },
+      "chain": {
+        "tokenProgram": "token-2022",
+        "decimals": 8,
+        "mintAuthority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+        "freezeAuthority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+        "slot": 475332084
+      },
+      "proof": "both-ways",
+      "proofs": [
+        {
+          "type": "issuer-publication",
+          "url": "https://api.xstocks.fi/api/v2/public/assets",
+          "onIssuerDomain": true,
+          "format": "json",
+          "readOn": "2026-11-29",
+          "namesMint": true,
+          "sha256": null,
+          "pages": 16
+        },
+        {
+          "type": "mint-metadata",
+          "uri": "https://xstocks-metadata.backed.fi/tokens/Solana/AAPLx/metadata.json",
+          "onIssuerDomain": true,
+          "name": "Apple xStock",
+          "symbol": "AAPLx",
+          "updateAuthority": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+          "slot": 475332084
+        }
+      ],
+      "history": [
+        {
+          "on": "2026-11-29",
+          "change": "added",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "mint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+      "kind": "tokenized-stock",
+      "ticker": "AAPLon",
+      "name": "Apple (Ondo Tokenized)",
+      "issuer": {
+        "name": "Ondo Global Markets (Ondo Finance)",
+        "domains": [
+          "ondo.finance"
+        ]
+      },
+      "underlying": {
+        "ticker": "AAPL",
+        "isin": null
+      },
+      "chain": {
+        "tokenProgram": "token-2022",
+        "decimals": 9,
+        "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+        "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+        "slot": 475332084
+      },
+      "proof": "both-ways",
+      "proofs": [
+        {
+          "type": "issuer-publication",
+          "url": "https://docs.ondo.finance/partner-docs/tokens",
+          "onIssuerDomain": true,
+          "format": "html",
+          "readOn": "2026-11-29",
+          "namesMint": true,
+          "sha256": "a5cd29009a74a61115fbddde85bdc088dcdb9e0615b0d4626c7f7c35d4e85b06"
+        },
+        {
+          "type": "mint-metadata",
+          "uri": "https://app.ondo.finance/api/v2/assets/AAPLon/sol_metadata.json",
+          "onIssuerDomain": true,
+          "name": "Apple (Ondo Tokenized)",
+          "symbol": "AAPLon",
+          "updateAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+          "slot": 475332084
+        }
+      ],
+      "history": [
+        {
+          "on": "2026-11-29",
+          "change": "added",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "mint": "3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD",
+      "kind": "tokenized-stock",
+      "ticker": "AAPL",
+      "name": "Apple",
+      "issuer": {
+        "name": "Securitize",
+        "domains": [
+          "securitize.io"
+        ]
+      },
+      "underlying": {
+        "ticker": "AAPL",
+        "isin": null
+      },
+      "chain": {
+        "tokenProgram": "token-2022",
+        "decimals": 6,
+        "mintAuthority": "AQYBEemPzcKpSYne3ZuB6pSjYMFDjwuvDhnskZSS8Upp",
+        "freezeAuthority": "AQYBEemPzcKpSYne3ZuB6pSjYMFDjwuvDhnskZSS8Upp",
+        "slot": 475332084
+      },
+      "proof": "both-ways",
+      "proofs": [
+        {
+          "type": "issuer-publication",
+          "url": "https://id.securitize.io/gw/instant-trading-gw/v2/stocks/catalog",
+          "onIssuerDomain": true,
+          "format": "json",
+          "readOn": "2026-11-29",
+          "namesMint": true,
+          "sha256": "b808939f88a657221067be5d43e256c0b2b0d523e294250b85bcffb2c1913f6b"
+        },
+        {
+          "type": "mint-metadata",
+          "uri": "https://metadata.securitize.io/aapl.json",
+          "onIssuerDomain": true,
+          "name": "Apple - Securitize",
+          "symbol": "AAPL",
+          "updateAuthority": "Ui3bQKRdTzNRv21sPuXTgmzuz4dLh3sH3B9Y5sxapSR",
+          "slot": 475332084
+        }
+      ],
+      "history": [
+        {
+          "on": "2026-11-29",
+          "change": "added",
+          "version": 1
+        }
+      ]
+    }
+  ]
+}
