@@ -1,6 +1,6 @@
 # Official mints on Solana, with the issuer's proof
 
-Which mint on Solana is the one the issuer of an asset publishes, and how anyone can check it. One file, `lists/official-mints.json`: 1,967 entries for stablecoins, tokenized stocks and a tokenized fund, each with where the issuer names the mint and what the mint says about itself on chain.
+Which mint on Solana is the one the issuer of an asset publishes, and how anyone can check it. One file, `lists/official-mints.json`: 2,050 entries for stablecoins, tokenized stocks and a tokenized fund, each with where the issuer names the mint and what the mint says about itself on chain.
 
 Noventia's check uses the same list for the reason "Not the official mint": a token that uses the name or the ticker of a listed asset under another mint. The list's `version` is the version the check's answers name, so an answer can be traced to the exact release it was made with.
 
@@ -27,7 +27,7 @@ Anyone can create a mint whose metadata points at another company's domain, so t
 | `none` | Neither reading holds |
 | `conflict` | The issuer's sources name different mints for one ticker. Such an entry is not official, and its ticker marks no other token as a copy, until the issuer's sources agree |
 
-The release of 29 November 2026: 1,962 entries `both-ways`, 2 `issuer-names-mint` (USDC, USDT), 1 `mint-names-issuer` (BUIDL: the issuer's announcement page does not carry the mint in its text), 2 `conflict` (TEFx).
+The release of 30 November 2026, list version 3: 2,045 entries `both-ways`, 2 `issuer-names-mint` (USDC, USDT), 1 `mint-names-issuer` (BUIDL: the issuer's announcement page does not carry the mint in its text), 2 `conflict` (TEFx).
 
 ## An entry
 
@@ -46,7 +46,7 @@ The release of 29 November 2026: 1,962 entries `both-ways`, 2 `issuer-names-mint
   { "type": "issuer-publication", "url": "https://xstocks.fi/us/products", "onIssuerDomain": true, "format": "html", "readOn": "2026-11-29", "namesMint": true, "sha256": "…" },
   { "type": "mint-metadata", "uri": "https://xstocks-metadata.backed.fi/tokens/Solana/AAPLx/metadata.json", "onIssuerDomain": true, "name": "Apple xStock", "symbol": "AAPLx", "updateAuthority": "…", "slot": 475000000 }
  ],
- "history": [{ "on": "2026-11-29", "change": "added", "version": 2 }]
+ "history": [{ "on": "2026-11-30", "change": "added", "version": 3 }]
 }
 ```
 
