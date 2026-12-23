@@ -2,7 +2,7 @@
 
 Which mint on Solana is the one the issuer of an asset publishes, and how anyone can check it. One file, `lists/official-mints.json`: 2,050 entries for stablecoins, tokenized stocks and a tokenized fund, each with where the issuer names the mint and what the mint says about itself on chain.
 
-Noventia's check uses the same list for the reason "Not the official mint": a token that uses the name or the ticker of a listed asset under another mint. The list's `version` is the version the check's answers name, so an answer can be traced to the exact release it was made with.
+Snapshot of 30 November 2026, list version 3. Noventia's check uses this list for the reason "Not the official mint": a token that uses the name or the ticker of a listed asset under another mint. The check's list has moved on since then: on 23 December 2026 its answers name version 7. `GET https://core.noventia.app/v1/public/stocks` gives the version in force, with no key.
 
 ## Why a proof per entry
 
